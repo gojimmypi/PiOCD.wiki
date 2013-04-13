@@ -1,4 +1,4 @@
-##Compiling OpenOCD:
+##Compiling OpenOCD on the RaspberryPi:
 
 You will need:
 * Raspberry Pi
@@ -10,7 +10,7 @@ You will need:
 We are using a recent version of [OpenOCD](http://openocd.sourceforge.net/) that has gpio-bitbang capabilities. This has been added since their latest release (v0.6.1 as I write this), and the openocd package that apt-get will give you is even older (v0.5.x). This means we have to compile it from the source, but don't worry. I've figured out the steps.
 
 First, get the dependencies, and then grab the code:
-
+**NOTE: These commands are to be ran on the raspberry pi**
 ```bash
 sudo apt-get update
 sudo apt-get install -y autoconf libtool libftdi-dev
