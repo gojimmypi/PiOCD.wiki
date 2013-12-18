@@ -17,7 +17,7 @@ sudo apt-get install -y autoconf libtool libftdi-dev
 git clone --recursive git://git.code.sf.net/p/openocd/code openocd-git && cd openocd-git
 ```
 
-This is the compiling as one massive command, copy and paste it in, and let it run. _**It'll take a while.**_
+This is the compile as one massive command, copy and paste it in, and let it run. _**It'll take a while.**_
 
 ```bash
 {
