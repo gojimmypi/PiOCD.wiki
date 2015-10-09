@@ -80,6 +80,9 @@ The Debug header is the 0.1" male header right next to the JTAG header. You'll u
 
 You'll also need to power the Due separately from the Pi, or you'll get random resets on the Pi.
 
+OpenWRT has some useful jtag pinouts:
+http://wiki.openwrt.org/doc/hardware/port.jtag#headers
+
 ##Running it:
 
 Test that it connects properly:
