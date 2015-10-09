@@ -110,7 +110,11 @@ Now, on you dekstop computer you can run gdb, but it *has to be the arm gdb*. I'
 
 ## Debugging an Arduino sketch
 
-Maks sure you can program the Due from the Arduino environment normally.
+Make sure you can program the Due from the Arduino environment normally.
+
+From this link:
+http://arduino.stackexchange.com/questions/3822/does-atmega-328-2560-chips-support-jtag-type-programmer-and-hardware-debugger
+It appears you cannot use an ATMEGA328 "The ATmegaXX8 does not support JTAG, but the ATmegaXX0, 'XX1, and 'XX4 do"
 
 Turn on "Show verbose output during: [X] Debugging" in the Arduino preferences, and then compile your sketch.
 
