@@ -7,8 +7,6 @@ You will need:
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
 * Two [Small pin clips](http://www.adafruit.com/products/401) (IC Hooks)
 
-*Note:* I am using [Occidentalis v0.2](http://learn.adafruit.com/adafruit-raspberry-pi-educational-linux-distro) from [Adafruit](http://www.adafruit.com/). You should be able to install it fresh, follow the instructions to complete the setup, and then make sure ssh is turned on.
-
 We are using a recent version of [OpenOCD](http://openocd.sourceforge.net/) that has gpio-bitbang capabilities. This has been added since their latest release (v0.6.1 as I write this), and the openocd package that apt-get will give you is even older (v0.5.x). This means we have to compile it from the source, but don't worry. I've figured out the steps.
 
 First, get the dependencies, and then grab the code:<br>
@@ -16,7 +14,8 @@ First, get the dependencies, and then grab the code:<br>
 ```bash
 sudo apt-get update
 sudo apt-get install -y autoconf libtool libftdi-dev
-git clone --recursive git://git.code.sf.net/p/openocd/code openocd-git && cd openocd-git
+git clone --recursive git://git.code.sf.net/p/openocd/code openocd-git
+cd openocd-git
 ```
 
 This is the compile as one massive command, copy and paste it in, and let it run. _**It'll take a while.**_
@@ -27,7 +26,6 @@ This is the compile as one massive command, copy and paste it in, and let it run
 ./configure --enable-sysfsgpio\
      --enable-maintainer-mode \
      --disable-werror \
-     --enable-ft2232_libftdi \
      --enable-ep93xx \
      --enable-at91rm9200 \
      --enable-usbprog \
@@ -41,7 +39,7 @@ This is the compile as one massive command, copy and paste it in, and let it run
      --enable-ulink \
      --enable-presto_libftdi \
      --enable-usb_blaster_libftdi \
-     --enable-ft2232_libftdi\
+     --enable-ftdi \
      --prefix=/usr\
 &&\
 make
