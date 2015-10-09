@@ -2,6 +2,8 @@
 
 This is my version of OpenOCD, adapted from https://github.com/synthetos/PiOCD
 
+This is work in progress, editing the synthetos stuff from 2013 to address a variety of errors, updates, etc.
+
 You will need:
 * Raspberry Pi
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
@@ -114,7 +116,8 @@ Make sure you can program the Due from the Arduino environment normally.
 
 From this link:
 http://arduino.stackexchange.com/questions/3822/does-atmega-328-2560-chips-support-jtag-type-programmer-and-hardware-debugger
-It appears you cannot use an ATMEGA328 "The ATmegaXX8 does not support JTAG, but the ATmegaXX0, 'XX1, and 'XX4 do"
+
+It appears you cannot use an ATMEGA328: "The ATmegaXX8 does not support JTAG, but the ATmegaXX0, 'XX1, and 'XX4 do"
 
 Turn on "Show verbose output during: [X] Debugging" in the Arduino preferences, and then compile your sketch.
 
