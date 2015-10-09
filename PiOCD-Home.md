@@ -9,7 +9,7 @@ You will need:
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
 * Two [Small pin clips](http://www.adafruit.com/products/401) (IC Hooks)
 
-We are using a recent version of [OpenOCD](http://openocd.sourceforge.net/) that has gpio-bitbang capabilities. This has been added since their latest release (v0.6.1 as I write this), and the openocd package that apt-get will give you is even older (v0.5.x). This means we have to compile it from the source, but don't worry. I've figured out the steps.
+We are using a recent version of [OpenOCD](http://openocd.sourceforge.net/) that has gpio-bitbang capabilities. This has been added since their latest release (May 18, 2015 release v0.9.0 as I write this), and the openocd package that apt-get will give you may be older. This means we have to compile it from the source, but don't worry. I've figured out the steps.
 
 First, get the dependencies, and then grab the code:<br>
 **NOTE: These commands are to be ran on the raspberry pi**
