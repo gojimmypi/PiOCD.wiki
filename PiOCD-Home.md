@@ -1,6 +1,6 @@
 ##Compiling OpenOCD on the RaspberryPi:
 
-This is my version of OpenOCD, adapted from https://github.com/synthetos/PiOCD
+This is my version of OpenOCD for the RPi, adapted from https://github.com/synthetos/PiOCD
 
 This is work in progress, editing the synthetos stuff from 2013 to address a variety of errors, updates, etc.
 
