@@ -93,70 +93,60 @@ However I wasted hours assuming the Linksys had the same pin layout as the 14 pi
 Test that it connects properly:
 
 ```bash
-sudo openocd -s /usr/share/openocd -f board/raspberrypi-due.tcl
+sudo openocd -s /usr/share/openocd -f board/buspirate.tcl
 ```
 
 You should get something that looks like this:
 ```text
-pi@raspberrypi:~$ sudo openocd -s /usr/share/openocd -f board/raspberrypi-due.tcl
-Open On-Chip Debugger 0.7.0-dev-00217-g74db7f9 (2013-04-03-02:00)
+pi@raspberrypi ~ $ sudo openocd -s /usr/share/openocd -f board/buspirate.cfg
+Open On-Chip Debugger 0.10.0-dev-00040-gd52070c (2015-10-09-16:51)
 Licensed under GNU GPL v2
 For bug reports, read
-	http://openocd.sourceforge.net/doc/doxygen/bugs.html
+        http://openocd.org/doc/doxygen/bugs.html
+Warn : Adapter driver 'buspirate' did not declare which transports it allows; assuming legacy JTAG-only
 Info : only one transport option; autoselect 'jtag'
-SysfsGPIO nums: tck = 11, tms = 25, tdi = 10, tdi = 9
-SysfsGPIO num: trst = 7
-adapter speed: 500 kHz
-adapter_nsrst_delay: 100
-jtag_ntrst_delay: 100
-cortex_m3 reset_config sysresetreq
-Info : SysfsGPIO JTAG bitbang driver
+srst_only separate srst_gates_jtag srst_open_drain connect_deassert_srst
+Warn : Interface already configured, ignoring
+Info : Buspirate Interface ready!
 Info : This adapter doesn't support configurable speed
-1Info : JTAG tap: sam3.cpu tap/device found: 0x4ba00477 (mfg: 0x23b, part: 0xba00, ver: 0x4)
-Info : sam3.cpu: hardware has 6 breakpoints, 4 watchpoints
+Warn : There are no enabled taps.  AUTO PROBING MIGHT NOT WORK!!
+Info : JTAG tap: auto0.tap tap/device found: 0x1f0f0f0f (mfg: 0x787, part: 0xf0f0, ver: 0x1)
+Warn : AUTO auto0.tap - use "jtag newtap auto0 tap -irlen 4 -expected-id 0x1f0f0f0f"
+Warn : gdb services need one or more targets defined
 ```
+The most important line is the one with "Info : JTAG tap: auto0.tap tap/device found". When I was using the WRONG pins, this is the response I received:
 
-Now, on you dekstop computer you can run gdb, but it *has to be the arm gdb*. I'm using [Yatargo](http://www.yagarto.de/) on OS X. You can also dig around in the Arduino distribution and find it.
+```text
+pi@raspberrypi ~ $ sudo openocd -s /usr/share/openocd -f board/buspirate.cfg
+Open On-Chip Debugger 0.10.0-dev-00040-gd52070c (2015-10-09-16:51)
+Licensed under GNU GPL v2
+For bug reports, read
+        http://openocd.org/doc/doxygen/bugs.html
+Warn : Adapter driver 'buspirate' did not declare which transports it allows; assuming legacy JTAG-only
+Info : only one transport option; autoselect 'jtag'
+srst_only separate srst_gates_jtag srst_open_drain connect_deassert_srst
+Warn : Interface already configured, ignoring
+Info : Buspirate Interface ready!
+Info : This adapter doesn't support configurable speed
+Warn : There are no enabled taps.  AUTO PROBING MIGHT NOT WORK!!
+Error: JTAG scan chain interrogation failed: all ones
+Error: Check JTAG interface, timings, target power, etc.
+Error: Trying to use configured scan chain anyway...
+Warn : Bypassing JTAG setup events due to errors
+Warn : gdb services need one or more targets defined
+```
+The big indicator that things are not working at all: "Error: JTAG scan chain interrogation failed: all ones"
 
-## Debugging an Arduino sketch
 
-Make sure you can program the Due from the Arduino environment normally.
+Now, on you dekstop computer you can run gdb, but it *has to be the arm gdb*. 
+
+A side-note as to why I didn't try to do this with an arduino:
 
 From this link:
 http://arduino.stackexchange.com/questions/3822/does-atmega-328-2560-chips-support-jtag-type-programmer-and-hardware-debugger
 
 It appears you cannot use an ATMEGA328: "The ATmegaXX8 does not support JTAG, but the ATmegaXX0, 'XX1, and 'XX4 do"
 
-Turn on "Show verbose output during: [X] Debugging" in the Arduino preferences, and then compile your sketch.
-
-You should see a line similar (on OS X) to this one, near the end of the listing in the Arduino console (lines broken for readability):
-
-```bash
-/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/g++_arm_none_eabi/bin/arm-none-eabi-objcopy -O binary
-/var/folders/bw/rccswxcn1vx0c_9_dwcrcp700000gn/T/build3809724137291763729.tmp/DebugTest.cpp.elf
-/var/folders/bw/rccswxcn1vx0c_9_dwcrcp700000gn/T/build3809724137291763729.tmp/DebugTest.cpp.bin
-```
-
-Copy the part that starts with `/` and ends with `arm-none-eabi-objcopy` and replace the `objcopy` with `gdb` to make the gdb command. (Add `.exe`  and flip the slashes as needed for windows.) Paste that into a command line, and add a space.
-
-Now, copy the part that starts with `/` and ends with `.elf` and paste it at the end of the gdb command.
-
-You should get something like this (except you won't have `[...]` -- I put those there because the command get really long):
-
-```text
-/Applications/Arduino.app/[...]/bin/arm-none-eabi-gdb /var/[...]/DebugTest.cpp.elf
-GNU gdb (GDB) 7.0.50.20100218-cvs
-Copyright (C) 2010 Free Software Foundation, Inc.
-License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
-This is free software: you are free to change and redistribute it.
-There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
-and "show warranty" for details.
-This GDB was configured as "--host=i386-apple-darwin10.3.0 --target=arm-none-eabi".
-For bug reporting instructions, please see:
-<http://www.gnu.org/software/gdb/bugs/>...
-Reading symbols from /private/var/[...]/DebugTest.cpp.elf...done.
-(gdb) 
-```
 I was never able to actually get this to work. I found this comment:
 
 If you want to debug ATMegas, you must stick to the Atmel tools - i.e. JTAGICE or AVR Dragon for a low cost options. 
@@ -165,37 +155,6 @@ Mega328 doesn't have JTAG at all (only Atmel-specific DebugWire). The Megas whic
 
 Here: http://www.eevblog.com/forum/microcontrollers/atmega328p-jtag-programmer-recommendation/
 
-Now, you need the IP or DNS address of the Pi. On my local network, it's address is `raspberrypi` -- replace that as you see it below as needed.
+See the [gdb quick reference](http://refcards.com/docs/peschr/gdb/gdb-refcard-a4.pdf) for more commands. 
 
-( SIDE NOTE:
-Making ssh keys are beyond the scope of this, but here's the command I used to send the keys to the Pi (whose) so that I won't have to enter my password anymore:
-`cat ~/.ssh/id_rsa.pub | ssh pi@raspberrypi -C "mkdir .ssh; cat - >> ~/.ssh/authorized_keys"`
-)
 
-Now, at the `(gdb)` prompt, enter `target extended-remote raspberrypi:3333`, and it should look like this:
-
-```
-(gdb) target extended-remote raspberrypi:3333
-Remote debugging using raspberrypi:3333
-0x00080170 in Reset_Handler ()
-(gdb) 
-```
-
-Now you have debugger control of the Due, from your computer, through the Pi.
-
-## A few commands
-
-`quit` -- exits the debugger. (You'll still need to hit Ctrol-C on the Pi to stop the OpenOCD that's running)
-`monitor reset halt` -- restarts the Due and stops it before running
-`run` -- almost the same, starts he Due from reset-state (I believe this may not wipe RAM or registers properly)
-`load` -- upload the hex file. (Will also cause gdb to rescan it for changes.) _You can recompile in the Arduino, and upload right over the debug connection._
-`file <filename.elf>` -- loads another `.elf` file into gdb. Use `load` to upload it.
-`^c` -- type Control-C to stop the sketch running and drop into the debugger.
-`break <function|filename:line>` -- see the gdb command reference. Note: gdb doesn't know about the .ino file, and so it's difficult to see code that's in the sketch. This is a problem I'm yet to overcome properly.
-`c` -- short for continue. Resumes running after a break.
-`s` -- single-line step, over subroutines.
-`n` -- next line -- single line step _into_ subroutines.
-
-See the [gdb quick reference](http://refcards.com/docs/peschr/gdb/gdb-refcard-a4.pdf) for more commands. Google is your friend as well.
-
-I was even able to run it with the Pi connected to the network via WiFi.
