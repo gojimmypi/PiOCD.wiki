@@ -68,13 +68,13 @@ Connect these pins from the BusPirate to the Linksys (ideally with the power off
 
 | Linksys | Pin |  color   |  BP JTAG |   | Linksys | Pin | color | BP JTAG |
 |:--------|-----|----------|----------|---|---------|-----|-------|--------:|
-|  vref?  |  1  |  (none)  |          | - |   GND   |  2  | black |   GND   |
-|  nTRST  |  3  |  (none)  |  MOSI    | - |   GND   |  4  | (none)|         |
-|   TDI   |  5  |  orange  |  MISO    | - |   GND   |  6  | (none)|         |
-|   TMS   |  7  |   red    |  CS      | - |   GND   |  8  | (none)|         |
-|   TCK   |  9  |   yellow |  CLK     | - |   GND   | 10  | (none)|         |
-|   TDO   | 11  |  brown   |          | - |   GND   | 12  | (none)|         |
-| vref?   | 14  |  (none)  |          | - |   GND   | 14  | (none)|         |
+|  vref?  |  1  |          |          | - |   GND   |  2  | black |   GND   |
+|  nTRST  |  3  |          |          | - |   GND   |  4  |       |         |
+|   TDI   |  5  |  orange  |  MOSI    | - |   GND   |  6  |       |         |
+|   TMS   |  7  |   red    |  CS      | - |   GND   |  8  |       |         |
+|   TCK   |  9  |   yellow |  CLK     | - |   GND   | 10  |       |         |
+|   TDO   | 11  |  brown   |  MISO    | - |   n/c?  | 12  |       |         |
+| vref?   | 14  |          |          | - |   GND   | 14  |       |         |
 
 The JTAG header on the link is the 7x2 pin header pad ad the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8.
 
