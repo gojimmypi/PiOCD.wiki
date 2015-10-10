@@ -1,7 +1,7 @@
 ##Compiling OpenOCD on the RaspberryPi:
 
-This is my version of OpenOCD for the RPi, adapted from the 2013 synthetos version:
-https://github.com/synthetos/PiOCD
+This is my version of OpenOCD for the RPi using a Bus Pirate, adapted from the 2013 synthetos version:
+https://github.com/synthetos/PiOCD (they use the RPi GPIO pins as a jtag device)
 
 This is work in progress, editing the older content to address a variety of errors, updates, etc.
 
