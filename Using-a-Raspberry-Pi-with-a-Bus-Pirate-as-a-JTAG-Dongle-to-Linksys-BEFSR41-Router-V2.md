@@ -1,7 +1,7 @@
 ##Compiling OpenOCD on the RaspberryPi:
 
 This is my version of OpenOCD for the RPi using a Bus Pirate, adapted from the 2013 synthetos version:
-https://github.com/synthetos/PiOCD (they use the RPi GPIO pins as a jtag device)
+https://github.com/synthetos/PiOCD (they use the RPi GPIO pins as a jtag device, no bus pirate - that's why I did not update their wiki)
 
 This is work in progress, editing the older content to address a variety of errors, updates, etc.
 
@@ -10,7 +10,7 @@ You will need:
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
 * Two [Small pin clips](http://www.adafruit.com/products/401) (IC Hooks)
 
-I am using a recent version of [OpenOCD](http://openocd.sourceforge.net/) that has gpio-bitbang capabilities. (May 18, 2015 release v0.9.0 as I write this), and the openocd package that apt-get will give you may be older. This means we have to compile it from the source. Note the synthetos version will likely give errors on the FTDI library stuff due to some code being deprecated.
+I am using a recent version of [OpenOCD](http://openocd.sourceforge.net/) specifically the May 18, 2015 release v0.9.0 as I write this. The openocd package that apt-get will give you may be older. This means we have to compile it from the source. Note the synthetos version will likely give errors on the FTDI library stuff due to some code being deprecated.
 
 First, get the dependencies, and then grab the code:<br>
 **NOTE: These commands are to be ran on the raspberry pi**
@@ -51,7 +51,7 @@ make
 
 *Note:* You might get an error about not having makeinfo. It's not a problem.
 
-Now, to actually install OpenOCD (You'll probably be asked for your password for any command that starts with `sudo`):
+Now, to actually install OpenOCD (You may be asked for your password for any command that starts with `sudo`):
 
 ```bash
 sudo make install
@@ -77,6 +77,28 @@ Connect these pins from the BusPirate to the Linksys (ideally with the power off
 | vref?   | 14  |  (none)  |          | - |   GND   | 14  | (none)|         |
 
 The JTAG header on the link is the 7x2 pin header pad ad the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8.
+
+Until I upload some pictures, you can see a tear-down of the Linksys BEFSR41 here from the great folks at ifixit: https://www.ifixit.com/Teardown/Linksys+BEFSR41+Teardown/2957 (although they have a slightly different board version). I found a much better picture that matches my unit here: http://www.ljmsite.com/tech/Linksys_BEFSR41/
+
+The ljmsite link also indicates this hardware onboard (which does indeed appear to match my hardware):
+
+CPU
+Samsung S3C4510001 
+ARM7TDI CPU at 50 MHz. The link above is for the S3C4510B, not the S3C4510001 that this router uses.  
+
+Flash memory
+MX 29F040QC-90 
+5 Volt CMOS equal sector Flash Memory (512Kbit x 8) 
+Total : 0.5 Mbyte (4Mbits)  
+
+SDRAM memory
+SI IC41C16256-35K x2 
+512Kbyte - 256K x 16 (4 Mbits) dynamic RAM with EDO race mode  
+
+Ethernet controlers
+RealTek RTL8019AS ISA Full-Duplex Ethernet Controller
+KENDIN KS8995E 5-Port 10/100 Integrated Switch
+ 
 
 OpenWRT has some jtag pinouts:
 http://wiki.openwrt.org/doc/hardware/port.jtag#headers
