@@ -153,6 +153,13 @@ For bug reporting instructions, please see:
 Reading symbols from /private/var/[...]/DebugTest.cpp.elf...done.
 (gdb) 
 ```
+I was never able to actually get this to work. I found this comment:
+
+If you want to debug ATMegas, you must stick to the Atmel tools - i.e. JTAGICE or AVR Dragon for a low cost options. 
+
+Mega328 doesn't have JTAG at all (only Atmel-specific DebugWire). The Megas which do have JTAG (e.g. ATMega32) use a proprietary variant of the commands that is not documented, so a generic JTAG adapter won't work. If you want to use AVRs, you are pretty much stuck with Atmel tools.
+
+Here: http://www.eevblog.com/forum/microcontrollers/atmega328p-jtag-programmer-recommendation/
 
 Now, you need the IP or DNS address of the Pi. On my local network, it's address is `raspberrypi` -- replace that as you see it below as needed.
 
