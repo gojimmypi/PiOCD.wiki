@@ -66,31 +66,17 @@ _TODO: Add images, cleanup description._
 
 Connect these pins from the BusPirate to the Linksys (ideally with the power off -- you've been warned):
 
-| Linksys | Pin |  color   |  BP/JTAG |X| Pin | color | BP/JTAG |
-|:--------|-----|----------|----------|-|-----|-------|--------:|
-|  vref?  |  1  |  (none)  |          |X|  2  | black |   GND |
-|  nTRST  |  3  |  (none)  |  MOSI    |X|  4  | (none)| |
-|   TDI   |  5  |  orange  |  MISO    |X|  6  | (none)| |
-|   TMS   |  7  |   red    |  CS      |X|  8  | (none)| |
-|   TCK   |  9  |   yellow |  CLK     |X| 10  | (none)| |
-|   TDO   | 11  |  brown   |          |X| 12  | (none)| |
-| vref?   | 14  |  (none)  |          |X| 14  | (none)| |
+| Linksys | Pin |  color   |  BP JTAG |   | Linksys | Pin | color | BP JTAG |
+|:--------|-----|----------|----------|---|---------|-----|-------|--------:|
+|  vref?  |  1  |  (none)  |          | - |   GND   |  2  | black |   GND   |
+|  nTRST  |  3  |  (none)  |  MOSI    | - |   GND   |  4  | (none)|         |
+|   TDI   |  5  |  orange  |  MISO    | - |   GND   |  6  | (none)|         |
+|   TMS   |  7  |   red    |  CS      | - |   GND   |  8  | (none)|         |
+|   TCK   |  9  |   yellow |  CLK     | - |   GND   | 10  | (none)|         |
+|   TDO   | 11  |  brown   |          | - |   GND   | 12  | (none)|         |
+| vref?   | 14  |  (none)  |          | - |   GND   | 14  | (none)|         |
 
- 
-| Due | Pi |
-|:----|---:|
-| JTAG_TCK _(Debug header)_ | 11 |
-| JTAG_TMS _(Debug header)_ | 25 |
-| JTAG_TDI _(JTAG header, with clip)_ | 10 |
-| JTAG_TDO _(JTAG header, with clip)_ |  9 |
-| MASTER-RESET _(Debug header, closest to the reset button)_ |  7 |
-| GND _(Debug header)_ |  GND |
-
-The JTAG header on the Due is the really small 5x2 pin header on the corner near the Reset button. Note that on the Due schematic, there's a small notched corner on the JTAG header symbol. That's matched by a dot on the silkscreen near a corner of the JTAG header of the actual Due. You'l use the clips to connect to two of those small pins.
-
-The Debug header is the 0.1" male header right next to the JTAG header. You'll use F-F headers to connect to all four of those connections.
-
-You'll also need to power the Due separately from the Pi, or you'll get random resets on the Pi.
+The JTAG header on the link is the 7x2 pin header pad ad the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8.
 
 OpenWRT has some useful jtag pinouts:
 http://wiki.openwrt.org/doc/hardware/port.jtag#headers
