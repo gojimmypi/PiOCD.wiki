@@ -78,8 +78,15 @@ Connect these pins from the BusPirate to the Linksys (ideally with the power off
 
 The JTAG header on the link is the 7x2 pin header pad ad the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8.
 
-OpenWRT has some useful jtag pinouts:
+OpenWRT has some jtag pinouts:
 http://wiki.openwrt.org/doc/hardware/port.jtag#headers
+However I wasted hours assuming the Linksys had the same pin layout as the 14 pin listed there (
+3  TDI   to MOSI;
+5  TDO   to MISO;
+7  TMS   to CS;
+9  TCK   to CLK) - which is NOT the pin configuration on the Linksys!
+
+
 
 ##Running it:
 
