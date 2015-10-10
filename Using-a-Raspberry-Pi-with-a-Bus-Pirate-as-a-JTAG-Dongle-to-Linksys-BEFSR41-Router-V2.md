@@ -76,6 +76,7 @@ Connect these pins from the BusPirate to the Linksys (ideally with the power off
 |   TDO   | 11  |  brown   |          |X| 12  | (none)| |
 | vref?   | 14  |  (none)  |          |X| 14  | (none)| |
 
+the old one:
 | Due | Pi |
 |:----|---:|
 | JTAG_TCK _(Debug header)_ | 11 |
