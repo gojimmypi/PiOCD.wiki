@@ -64,7 +64,16 @@ sudo wget https://gist.github.com/giseburt/e832ed40e3c77fcf7533/raw/e8c71233970e
 
 _TODO: Add images, cleanup description._
 
-Using [this schematic of the Arduino Due](http://arduino.cc/en/uploads/Main/arduino-Due-schematic.pdf) and [this reference image](http://learn.adafruit.com/assets/3059) of the [Pi's GPIO pins](http://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/the-gpio-connector), you'll connect these pins from the Due to the Pi (ideally with the power off -- you've been warned):
+Connect these pins from the BusPirate to the Linksys (ideally with the power off -- you've been warned):
+
+| Linksys | Pin |  color   |  BP/JTAG |X| Pin | color | BP/JTAG |
+|  vref?  |  1  |  (none)  |          |X|  2  | black |   GND |
+|  nTRST  |  3  |  (none)  |  MOSI    |X|  4  | (none)| |
+|   TDI   |  5  |  orange  |  MISO    |X|  6  | (none)| |
+|   TMS   |  7  |   red    |  CS      |X|  8  | (none)| |
+|   TCK   |  9  |   yellow |  CLK     |X| 10  | (none)| |
+|   TDO   | 11  |  brown   |          |X| 12  | (none)| |
+| vref?   | 14  |  (none)  |          |X| 14  | (none)| |
 
 | Due | Pi |
 |:----|---:|
