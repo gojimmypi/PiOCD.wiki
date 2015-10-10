@@ -67,7 +67,7 @@ _TODO: Add images, cleanup description._
 Connect these pins from the BusPirate to the Linksys (ideally with the power off -- you've been warned):
 
 | Linksys | Pin |  color   |  BP/JTAG |X| Pin | color | BP/JTAG |
-|:--------|-----|----------|----------|-|-----|-------|---------:|
+|:--------|-----|----------|----------|-|-----|-------|--------:|
 |  vref?  |  1  |  (none)  |          |X|  2  | black |   GND |
 |  nTRST  |  3  |  (none)  |  MOSI    |X|  4  | (none)| |
 |   TDI   |  5  |  orange  |  MISO    |X|  6  | (none)| |
@@ -76,7 +76,7 @@ Connect these pins from the BusPirate to the Linksys (ideally with the power off
 |   TDO   | 11  |  brown   |          |X| 12  | (none)| |
 | vref?   | 14  |  (none)  |          |X| 14  | (none)| |
 
-the old one:
+ 
 | Due | Pi |
 |:----|---:|
 | JTAG_TCK _(Debug header)_ | 11 |
