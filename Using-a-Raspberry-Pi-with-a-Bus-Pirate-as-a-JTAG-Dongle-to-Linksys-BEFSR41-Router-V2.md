@@ -84,7 +84,7 @@ However I wasted hours assuming the Linksys had the same pin layout as the 14 pi
 3  TDI   to MOSI;
 5  TDO   to MISO;
 7  TMS   to CS;
-9  TCK   to CLK) - which is NOT the pin configuration on the Linksys!
+9  TCK   to CLK) - which is NOT the pin configuration on the Linksys! So after exhausting all options, keeping in mind I had never actually done any of this stuff before... I re-googled jtag 14 pin and found this link: http://www.jtagtest.com/pinouts/arm14 which had a different layout than the openwrt one. (although jtag is supposedly a "standard", it seems in reality to be more of a "suggestion")
 
 
 
