@@ -34,7 +34,7 @@ and changed the Serial Port Setup to look like this (your /dev/USB[n] may vary)
     |    Change which setting?                                              |
     +-----------------------------------------------------------------------+
 ``` 
-Once configured, one may "Save setup as dfl", which will save these as the default configurations for future connections (/etc/minicom/minirc.dfl). I don't think the daemon stops running just because the SSH window is closed, so if you've already launched OpenOCD, you'll need to kill the process (or reboot). I was not able to connect to port 4444 after closing the SSH session, but I also could not use minicom to connect to the Bus Pirate, so I reboot (unplug and reconnect the Bus Pirate). You should see a "HiZ>" prompt. Type a question mark to see the Bus Pirate commands available:
+Once configured, one may "Save setup as default", which will save this as the default configuration for future connections (see /etc/minicom/minirc.dfl). I don't think the daemon stops running just because the SSH window is closed, so if you've already launched OpenOCD, you'll need to kill the process (or reboot). However I was not able to connect to port 4444 after closing the SSH session, but I also could not use minicom to connect to the Bus Pirate, so I reboot (unplug and reconnect the Bus Pirate). You should see a "HiZ>" prompt. Type a question mark to see the Bus Pirate commands available:
 
 ```text
 HiZ>?
