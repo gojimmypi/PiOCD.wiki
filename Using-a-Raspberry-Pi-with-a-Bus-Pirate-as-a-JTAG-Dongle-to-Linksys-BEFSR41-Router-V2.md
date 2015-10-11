@@ -10,6 +10,32 @@ You will need:
 * Bus Pirate (with appropriate firmware that supports jtag; not all do!)
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
 
+If you'd like to test the Bus Pirate, install a terminal program such as minicom:
+
+```bash
+sudo apt-get install minicom
+dmesg | grep tty
+```
+The Bus Pirate is 115200, 8N1, no hardware flow control, no software flow control. Make sure that OpenOCD is not connected to the bus pirate if you want to connect with minicom. I set the defaults like this:
+
+```bash
+sudo minicom -s
+```
+and changed the Serial Port Setup to look like this (your /dev/USB[n] may vary)
+```
+    +-----------------------------------------------------------------------+
+    | A -    Serial Device      : /dev/ttyUSB0                              |
+    | B - Lockfile Location     : /var/lock                                 |
+    | C -   Callin Program      :                                           |
+    | D -  Callout Program      :                                           |
+    | E -    Bps/Par/Bits       : 115200 8N1                                |
+    | F - Hardware Flow Control : No                                        |
+    | G - Software Flow Control : No                                        |
+    |                                                                       |
+    |    Change which setting?                                              |
+    +-----------------------------------------------------------------------+
+``` 
+
 I am using a recent version of [OpenOCD](http://openocd.sourceforge.net/) specifically the May 18, 2015 release v0.9.0 as I write this. The openocd package that apt-get will give you may be older. This means we have to compile it from the source. Note the synthetos version will likely give errors on the FTDI library stuff due to some code being deprecated. Specifically I removed their ftdi parameters and added the `--enable-ftdi`
 
 First, get the dependencies, and then grab the code:<br>
