@@ -17,6 +17,7 @@ First, get the dependencies, and then grab the code:<br>
 ```bash
 sudo apt-get update
 sudo apt-get install -y autoconf libtool libftdi-dev
+sudo apt-get install libusb.1
 git clone --recursive git://git.code.sf.net/p/openocd/code openocd-git
 cd openocd-git
 ```
@@ -178,5 +179,32 @@ Mega328 doesn't have JTAG at all (only Atmel-specific DebugWire). The Megas whic
 Here: http://www.eevblog.com/forum/microcontrollers/atmega328p-jtag-programmer-recommendation/
 
 See the [gdb quick reference](http://refcards.com/docs/peschr/gdb/gdb-refcard-a4.pdf) for more commands. 
+
+Other references that I found useful:
+
+http://sourceforge.net/p/openocd/code/ci/master/tree/
+http://dangerousprototypes.com/2009/07/28/bus-pirate-self-test-guide/
+http://dangerousprototypes.com/docs/Bus_Pirate_I/O_Pin_Descriptions
+http://dangerousprototypes.com/docs/Bus_Pirate#JTAG_and_OpenOCD
+http://openocd.org/doc/doxygen/html/primerjtag.html
+https://michaldemin.wordpress.com/2010/02/27/how-to-buspirate-and-openocd/
+http://dangerousprototypes.com/docs/Bus_Blaster_OpenOCD_guide
+http://dangerousprototypes.com/docs/Bus_Pirate_JTAG_connections_for_OpenOCD
+https://www.ifixit.com/Teardown/Linksys+BEFSR41+Teardown/2957
+http://dangerousprototypes.com/forum/viewtopic.php?f=4&t=551&view=previous
+http://openocd.org/doc/html/Config-File-Guidelines.html
+http://cybermashup.com/2014/05/01/jtag-debugging-made-easy-with-bus-pirate-and-openocd/
+http://www.ljmsite.com/tech/Linksys_BEFSR41/
+http://www.jtagtest.com/pinouts/arm14
+http://stackoverflow.com/questions/5347962/how-to-connect-to-a-terminal-to-serial-usb-device-on-ubuntu-10-10
+http://bgamari.github.io/posts/2012-03-28-jtag-over-buspirate.html
+http://dangerousprototypes.com/docs/Practical_guide_to_Bus_Pirate_pull-up_resistors
+http://dangerousprototypes.com/forum/viewtopic.php?f=37&t=1979
+http://wiki.openwrt.org/doc/hardware/port.jtag#headers
+http://arduino.stackexchange.com/questions/3822/does-atmega-328-2560-chips-support-jtag-type-programmer-and-hardware-debugger
+http://www.libusb.org/
+
+And this PDF file: JTAG Debug – Everything you need to know:
+http://s3.mentor.com/public_documents/whitepaper/resources/mentorpaper_48601.pdf
 
 
