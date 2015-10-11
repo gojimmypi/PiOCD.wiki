@@ -1,15 +1,14 @@
-##Compiling OpenOCD on the RaspberryPi:
-
 This is my version of OpenOCD for the RPi using a Bus Pirate, adapted from the 2013 synthetos version:
 https://github.com/synthetos/PiOCD (they use the RPi GPIO pins as a jtag device, not the bus pirate - that's why I did not update their wiki)
 
-This is work in progress, editing the older content to address a variety of errors, updates, etc.
+This is work in progress, as I learn more I am adding more content.
 
 You will need:
 * Raspberry Pi
 * Bus Pirate (with appropriate firmware that supports jtag; not all do!)
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
 
+## Testing the Bus Pirate
 If you'd like to test the Bus Pirate, install a terminal program such as minicom:
 
 ```bash
@@ -35,6 +34,43 @@ and changed the Serial Port Setup to look like this (your /dev/USB[n] may vary)
     |    Change which setting?                                              |
     +-----------------------------------------------------------------------+
 ``` 
+Once configured, one may "Save setup as dfl", which will save these as the default configurations for future connections (/etc/minicom/minirc.dfl). I don't think the daemon stops running just because the SSH window is closed, so if you've already launched OpenOCD, you'll need to kill the process (or reboot). I was not able to connect to port 4444 after closing the SSH session, but I also could not use minicom to connect to the Bus Pirate, so I reboot (unplug and reconnect the Bus Pirate). You should see a "HiZ>" prompt. Type a question mark to see the Bus Pirate commands available:
+
+```text
+HiZ>?
+ General                                        Protocol interaction
+ ---------------------------------------------------------------------------
+ ?      This help                       (0)     List current macros
+ =X/|X  Converts X/reverse X            (x)     Macro x
+ ~      Selftest                        [       Start
+ #      Reset the BP                    ]       Stop
+ $      Jump to bootloader              {       Start with read
+ &/%    Delay 1 us/ms                   }       Stop
+ a/A/@  AUXPIN (low/HI/READ)            "abc"   Send string
+ b      Set baudrate                    123
+ c/C    AUX assignment (aux/CS)         0x123
+ d/D    Measure ADC (once/CONT.)        0b110   Send value
+ f      Measure frequency               r       Read
+ g/S    Generate PWM/Servo              /       CLK hi
+ h      Commandhistory                  \       CLK lo
+ i      Versioninfo/statusinfo          ^       CLK tick
+ l/L    Bitorder (msb/LSB)              -       DAT hi
+ m      Change mode                     _       DAT lo
+ o      Set output type                 .       DAT read
+ p/P    Pullup resistors (off/ON)       !       Bit read
+ s      Script engine                   :       Repeat e.g. r:10
+ v      Show volts/states               ;       Bits to read/write e.g. 0x55;2
+ w/W    PSU (off/ON)            <x>/<x= >/<0>   Usermacro x/assign x/list all
+``` 
+Type i to see Version/Status info. Note that I upgraded to v6.1, as the as-shipped version did not support jtag.
+
+```text
+Bus Pirate v3.a
+Firmware v6.1 r1676  Bootloader v4.4
+``` 
+You can also type a tilde (and enter) to show diagnostics. Note the instructions to disconnect jtag device, and wire some pins together. The self test works without the wires, but of course also expect a few errors.
+
+##Compiling OpenOCD on the RaspberryPi:
 
 I am using a recent version of [OpenOCD](http://openocd.sourceforge.net/) specifically the May 18, 2015 release v0.9.0 as I write this. The openocd package that apt-get will give you may be older. This means we have to compile it from the source. Note the synthetos version will likely give errors on the FTDI library stuff due to some code being deprecated. Specifically I removed their ftdi parameters and added the `--enable-ftdi`
 
@@ -219,7 +255,9 @@ jtag init
 jtag arp_init
 JTAG tap: auto0.tap tap/device found: 0x1f0f0f0f (mfg: 0x787, part: 0xf0f0, ver: 0x1)
 ```
-Now, on you dekstop computer you can run gdb, but it *has to be the arm gdb*. (I didn't do this, but some back soon when I learn how gdb works, I will post an update)
+Now, on you desktop computer you can run gdb, but it *has to be the arm gdb*. (I didn't do this, but some back soon when I learn how gdb works, I will post an update)
+
+
 
 A side-note as to why I didn't try to do this with an arduino:
 
