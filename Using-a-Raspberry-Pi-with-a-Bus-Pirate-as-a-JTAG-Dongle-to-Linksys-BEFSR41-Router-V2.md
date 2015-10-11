@@ -139,7 +139,7 @@ I read some contradictory things online regarding the support for comments in th
 
 _TODO: Add images, cleanup description._
 
-Connect these pins from the BusPirate to the Linksys (ideally with the power off -- you've been warned):
+Connect these pins from the BusPirate to the Linksys BEFSR41 V2 (ideally with the power off -- you've been warned):
 
 | Linksys | Pin |  color   |  BP JTAG |   | Linksys | Pin | color | BP JTAG |
 |:--------|-----|----------|----------|---|---------|-----|-------|--------:|
@@ -151,7 +151,7 @@ Connect these pins from the BusPirate to the Linksys (ideally with the power off
 | **TDO** | 11  |  brown   |  MISO    | - |   n/c?  | 12  |       |         |
 | vref?   | 13  |          |          | - |   GND   | 14  |       |         |
 
-The JTAG header on the link is the 7x2 pin header pad ad the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8.
+The JTAG header on the link is the 7x2 pin header pad ad the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8. Other versions of this router may have different pin configurations.
 
 Until I upload some pictures, you can see a tear-down of the Linksys BEFSR41 here from the great folks at ifixit: https://www.ifixit.com/Teardown/Linksys+BEFSR41+Teardown/2957 (although they have a slightly different board version). I found a much better picture that matches my unit here: http://www.ljmsite.com/tech/Linksys_BEFSR41/
 
@@ -185,7 +185,7 @@ However I wasted hours assuming the Linksys had the same pin layout as the 14 pi
 
 
 
-##Running it:
+##Running OpenOCD with the Bus Pirate:
 
 Test that it connects properly:
 
@@ -235,9 +235,11 @@ Warn : gdb services need one or more targets defined
 ```
 The big indicator that things are not working at all: "Error: JTAG scan chain interrogation failed: all ones"
 
-Open a new SSH session if you actually want ot interact with the OpenOCD JTAG session. (the putty right-click on header bar to open a duplicate session is handy here)
 
-Then connect with nc like this:
+##Connect another SSH session to the RPi
+Open a new SSH session if you actually want to interact with the OpenOCD JTAG session. (the putty right-click on header bar to open a duplicate session is handy here)
+
+Then connect with nc to port 4444 like this:
 
 `nc localhost 4444`
 You should see a ">" prompt. Type help for commands to use. For example:
@@ -255,10 +257,14 @@ jtag init
 jtag arp_init
 JTAG tap: auto0.tap tap/device found: 0x1f0f0f0f (mfg: 0x787, part: 0xf0f0, ver: 0x1)
 ```
-Now, on you desktop computer you can run gdb, but it *has to be the arm gdb*. (I didn't do this, but some back soon when I learn how gdb works, I will post an update)
 
+Now, on you desktop computer you can run gdb, but it *has to be the arm gdb*. I didn't do this, but come back soon when I learn how gdb works, I will post an update. Here's the command I used, but I don't think it is doing what I expected:
+```bash
+gdb -ex "target remote 192.168.134.104:4444"
+```
+See the [gdb quick reference](http://refcards.com/docs/peschr/gdb/gdb-refcard-a4.pdf) for more commands. 
 
-
+##I did not try to JTAG an arduino
 A side-note as to why I didn't try to do this with an arduino:
 
 From this link:
@@ -274,34 +280,33 @@ I also found this comment:
 
 Here: http://www.eevblog.com/forum/microcontrollers/atmega328p-jtag-programmer-recommendation/
 
-See the [gdb quick reference](http://refcards.com/docs/peschr/gdb/gdb-refcard-a4.pdf) for more commands. 
+##Other references that I found useful:
 
-Other references that I found useful:
+* http://sourceforge.net/p/openocd/code/ci/master/tree/
+* http://dangerousprototypes.com/2009/07/28/bus-pirate-self-test-guide/
+* http://dangerousprototypes.com/docs/Bus_Pirate_I/O_Pin_Descriptions
+* http://dangerousprototypes.com/docs/Bus_Pirate#JTAG_and_OpenOCD
+* http://openocd.org/doc/doxygen/html/primerjtag.html
+* https://michaldemin.wordpress.com/2010/02/27/how-to-buspirate-and-openocd/
+* http://dangerousprototypes.com/docs/Bus_Blaster_OpenOCD_guide
+* http://dangerousprototypes.com/docs/Bus_Pirate_JTAG_connections_for_OpenOCD
+* https://www.ifixit.com/Teardown/Linksys+BEFSR41+Teardown/2957
+* http://dangerousprototypes.com/forum/viewtopic.php?f=4&t=551&view=previous
+* http://openocd.org/doc/html/Config-File-Guidelines.html
+* http://cybermashup.com/2014/05/01/jtag-debugging-made-easy-with-bus-pirate-and-openocd/
+* http://www.ljmsite.com/tech/Linksys_BEFSR41/
+* http://www.jtagtest.com/pinouts/arm14
+* http://stackoverflow.com/questions/5347962/how-to-connect-to-a-terminal-to-serial-usb-device-on-ubuntu-10-10
+* http://bgamari.github.io/posts/2012-03-28-jtag-over-buspirate.html
+* http://dangerousprototypes.com/docs/Practical_guide_to_Bus_Pirate_pull-up_resistors
+* http://dangerousprototypes.com/forum/viewtopic.php?f=37&t=1979
+* http://wiki.openwrt.org/doc/hardware/port.jtag#headers
+* http://arduino.stackexchange.com/questions/3822/does-atmega-328-2560-chips-support-jtag-type-programmer-and-hardware-debugger
+* http://www.libusb.org/
 
-http://sourceforge.net/p/openocd/code/ci/master/tree/
-http://dangerousprototypes.com/2009/07/28/bus-pirate-self-test-guide/
-http://dangerousprototypes.com/docs/Bus_Pirate_I/O_Pin_Descriptions
-http://dangerousprototypes.com/docs/Bus_Pirate#JTAG_and_OpenOCD
-http://openocd.org/doc/doxygen/html/primerjtag.html
-https://michaldemin.wordpress.com/2010/02/27/how-to-buspirate-and-openocd/
-http://dangerousprototypes.com/docs/Bus_Blaster_OpenOCD_guide
-http://dangerousprototypes.com/docs/Bus_Pirate_JTAG_connections_for_OpenOCD
-https://www.ifixit.com/Teardown/Linksys+BEFSR41+Teardown/2957
-http://dangerousprototypes.com/forum/viewtopic.php?f=4&t=551&view=previous
-http://openocd.org/doc/html/Config-File-Guidelines.html
-http://cybermashup.com/2014/05/01/jtag-debugging-made-easy-with-bus-pirate-and-openocd/
-http://www.ljmsite.com/tech/Linksys_BEFSR41/
-http://www.jtagtest.com/pinouts/arm14
-http://stackoverflow.com/questions/5347962/how-to-connect-to-a-terminal-to-serial-usb-device-on-ubuntu-10-10
-http://bgamari.github.io/posts/2012-03-28-jtag-over-buspirate.html
-http://dangerousprototypes.com/docs/Practical_guide_to_Bus_Pirate_pull-up_resistors
-http://dangerousprototypes.com/forum/viewtopic.php?f=37&t=1979
-http://wiki.openwrt.org/doc/hardware/port.jtag#headers
-http://arduino.stackexchange.com/questions/3822/does-atmega-328-2560-chips-support-jtag-type-programmer-and-hardware-debugger
-http://www.libusb.org/
+And this PDF file called "JTAG Debug – Everything you need to know":
+* http://s3.mentor.com/public_documents/whitepaper/resources/mentorpaper_48601.pdf
 
-And this PDF file: JTAG Debug – Everything you need to know:
-http://s3.mentor.com/public_documents/whitepaper/resources/mentorpaper_48601.pdf
-
+##Comments?
 If you have comments or suggestions, please leave a note on my [blog](http://gojimmypi.blogspot.com/2015/10/using-raspberry-pi-with-bus-pirate-as.html)
 
