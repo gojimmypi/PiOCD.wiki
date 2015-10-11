@@ -58,7 +58,6 @@ Now, to actually install OpenOCD (You may be asked for your password for any com
 sudo make install
 sudo cp -r tcl/ /usr/share/openocd
 cd /usr/share/openocd/board
-sudo wget https://gist.github.com/giseburt/e832ed40e3c77fcf7533/raw/e8c71233970e4d42eed7c3bf4b13390cdcf2a1fd/raspberrypi-due.tcl
 ```
 
 ##Wiring it up:
