@@ -7,8 +7,8 @@ This is work in progress, editing the older content to address a variety of erro
 
 You will need:
 * Raspberry Pi
+* Bus Pirate (with appropriate firmware that supports jtag; not all do!)
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
-* Two [Small pin clips](http://www.adafruit.com/products/401) (IC Hooks)
 
 I am using a recent version of [OpenOCD](http://openocd.sourceforge.net/) specifically the May 18, 2015 release v0.9.0 as I write this. The openocd package that apt-get will give you may be older. This means we have to compile it from the source. Note the synthetos version will likely give errors on the FTDI library stuff due to some code being deprecated. Specifically I removed their ftdi parameters and added the `--enable-ftdi`
 
