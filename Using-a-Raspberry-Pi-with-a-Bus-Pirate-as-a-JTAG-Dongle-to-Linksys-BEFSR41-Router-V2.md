@@ -151,7 +151,7 @@ Connect these pins from the BusPirate to the Linksys BEFSR41 V2 (ideally with th
 | **TDO** | 11  |  brown   |  MISO    | - |   n/c?  | 12  |       |         |
 | vref?   | 13  |          |          | - |   GND   | 14  |       |         |
 
-The JTAG header on the link is the 7x2 pin header pad ad the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8. Other versions of this router may have different pin configurations.
+The JTAG header on the link is the 7x2 pin header pad at the edge of the board. I used a solder-sucker to remove the solder to insert a header. I didn't have a 7-position, so I simply pulled out the pin in position number 8. Other versions of this router may have different pin configurations.
 
 Until I upload some pictures, you can see a tear-down of the Linksys BEFSR41 here from the great folks at ifixit: https://www.ifixit.com/Teardown/Linksys+BEFSR41+Teardown/2957 (although they have a slightly different board version). I found a much better picture that matches my unit here: http://www.ljmsite.com/tech/Linksys_BEFSR41/
 
