@@ -204,9 +204,21 @@ Open a new SSH session if you actually want ot interact with the OpenOCD JTAG se
 Then connect with nc like this:
 
 `nc localhost 4444`
-
-
-
+You should see a ">" prompt. Type help for commands to use. For example:
+```
+> jtag names
+jtag names
+auto0.tap
+> jtag init
+jtag init
+JTAG tap: auto0.tap tap/device found: 0x1f0f0f0f (mfg: 0x787, part: 0xf0f0, ver: 0x1)
+> jtag init
+jtag init
+'jtag init' has already been called
+> jtag arp_init
+jtag arp_init
+JTAG tap: auto0.tap tap/device found: 0x1f0f0f0f (mfg: 0x787, part: 0xf0f0, ver: 0x1)
+```
 Now, on you dekstop computer you can run gdb, but it *has to be the arm gdb*. (I didn't do this, but some back soon when I learn how gdb works, I will post an update)
 
 A side-note as to why I didn't try to do this with an arduino:
