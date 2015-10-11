@@ -58,7 +58,20 @@ Now, to actually install OpenOCD (You may be asked for your password for any com
 sudo make install
 sudo cp -r tcl/ /usr/share/openocd
 cd /usr/share/openocd/board
+sudo nano /usr/share/openocd/board/buspirate.cfg
 ```
+
+nano should open to a blank file. Enter this text for the buspirate.cfg file:
+```bash
+source [find interface/buspirate.cfg]
+interface buspirate
+buspirate_port /dev/ttyUSB0
+buspirate_vreg 0
+buspirate_mode open-drain
+buspirate_pullup 1
+buspirate_speed normal
+```
+I read some contradictory things online regarding the support for comments in this file. So I omitted them all.
 
 ##Wiring it up:
 
@@ -115,8 +128,9 @@ However I wasted hours assuming the Linksys had the same pin layout as the 14 pi
 Test that it connects properly:
 
 ```bash
-sudo openocd -s /usr/share/openocd -f board/buspirate.tcl
+sudo openocd -s /usr/share/openocd -f board/buspirate.cfg
 ```
+Note that OpenOCD runs as a daemon, so there's not much else to do with this terminal session other than see output. 
 
 You should get something that looks like this:
 ```text
@@ -159,21 +173,28 @@ Warn : gdb services need one or more targets defined
 ```
 The big indicator that things are not working at all: "Error: JTAG scan chain interrogation failed: all ones"
 
+Open a new SSH session if you actually want ot interact with the OpenOCD JTAG session. (the putty right-click on header bar to open a duplicate session is handy here)
 
-Now, on you dekstop computer you can run gdb, but it *has to be the arm gdb*. 
+Then connect with nc like this:
+
+`nc localhost 4444`
+
+
+
+Now, on you dekstop computer you can run gdb, but it *has to be the arm gdb*. (I didn't do this, but some back soon when I learn how gdb works, I will post an update)
 
 A side-note as to why I didn't try to do this with an arduino:
 
 From this link:
 http://arduino.stackexchange.com/questions/3822/does-atmega-328-2560-chips-support-jtag-type-programmer-and-hardware-debugger
 
-It appears you cannot use an ATMEGA328: "The ATmegaXX8 does not support JTAG, but the ATmegaXX0, 'XX1, and 'XX4 do"
+It appears you cannot use an ATMEGA328: > "The ATmegaXX8 does not support JTAG, but the ATmegaXX0, 'XX1, and 'XX4 do"
 
-I was never able to actually get this to work. I found this comment:
+I also found this comment:
 
-If you want to debug ATMegas, you must stick to the Atmel tools - i.e. JTAGICE or AVR Dragon for a low cost options. 
+> If you want to debug ATMegas, you must stick to the Atmel tools - i.e. JTAGICE or AVR Dragon for a low cost options. 
 
-Mega328 doesn't have JTAG at all (only Atmel-specific DebugWire). The Megas which do have JTAG (e.g. ATMega32) use a proprietary variant of the commands that is not documented, so a generic JTAG adapter won't work. If you want to use AVRs, you are pretty much stuck with Atmel tools.
+> Mega328 doesn't have JTAG at all (only Atmel-specific DebugWire). The Megas which do have JTAG (e.g. ATMega32) use a proprietary variant of the commands that is not documented, so a generic JTAG adapter won't work. If you want to use AVRs, you are pretty much stuck with Atmel tools.
 
 Here: http://www.eevblog.com/forum/microcontrollers/atmega328p-jtag-programmer-recommendation/
 
