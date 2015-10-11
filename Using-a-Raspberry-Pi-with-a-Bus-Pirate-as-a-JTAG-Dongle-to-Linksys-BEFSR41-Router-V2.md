@@ -1,7 +1,7 @@
 ##Compiling OpenOCD on the RaspberryPi:
 
 This is my version of OpenOCD for the RPi using a Bus Pirate, adapted from the 2013 synthetos version:
-https://github.com/synthetos/PiOCD (they use the RPi GPIO pins as a jtag device, no bus pirate - that's why I did not update their wiki)
+https://github.com/synthetos/PiOCD (they use the RPi GPIO pins as a jtag device, not the bus pirate - that's why I did not update their wiki)
 
 This is work in progress, editing the older content to address a variety of errors, updates, etc.
 
@@ -10,10 +10,10 @@ You will need:
 * 6 [Female-to-Female jumper wires](http://www.adafruit.com/products/266)
 * Two [Small pin clips](http://www.adafruit.com/products/401) (IC Hooks)
 
-I am using a recent version of [OpenOCD](http://openocd.sourceforge.net/) specifically the May 18, 2015 release v0.9.0 as I write this. The openocd package that apt-get will give you may be older. This means we have to compile it from the source. Note the synthetos version will likely give errors on the FTDI library stuff due to some code being deprecated.
+I am using a recent version of [OpenOCD](http://openocd.sourceforge.net/) specifically the May 18, 2015 release v0.9.0 as I write this. The openocd package that apt-get will give you may be older. This means we have to compile it from the source. Note the synthetos version will likely give errors on the FTDI library stuff due to some code being deprecated. Specifically I removed their ftdi parameters and added the `--enable-ftdi`
 
 First, get the dependencies, and then grab the code:<br>
-**NOTE: These commands are to be ran on the raspberry pi**
+**NOTE: These commands are meant to be run on the raspberry pi shell prompt**
 ```bash
 sudo apt-get update
 sudo apt-get install -y autoconf libtool libftdi-dev
@@ -22,7 +22,7 @@ git clone --recursive git://git.code.sf.net/p/openocd/code openocd-git
 cd openocd-git
 ```
 
-This is the compile as one massive command, copy and paste it in, and let it run. _**It'll take a while.**_
+This is the compile as one massive command, copy and paste it in, and let it run. _**It'll take a while.**_ Results are saved to the openocd_build.log file.
 
 ```bash
 {
@@ -96,7 +96,7 @@ SDRAM memory
 SI IC41C16256-35K x2 
 512Kbyte - 256K x 16 (4 Mbits) dynamic RAM with EDO race mode  
 
-Ethernet controlers
+Ethernet controllers
 RealTek RTL8019AS ISA Full-Duplex Ethernet Controller
 KENDIN KS8995E 5-Port 10/100 Integrated Switch
  
