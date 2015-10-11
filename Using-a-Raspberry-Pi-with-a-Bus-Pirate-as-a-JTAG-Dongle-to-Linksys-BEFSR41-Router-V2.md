@@ -303,4 +303,5 @@ http://www.libusb.org/
 And this PDF file: JTAG Debug – Everything you need to know:
 http://s3.mentor.com/public_documents/whitepaper/resources/mentorpaper_48601.pdf
 
+If you have comments or suggestions, please leave a note on my [blog](http://gojimmypi.blogspot.com/2015/10/using-raspberry-pi-with-bus-pirate-as.html)
 
